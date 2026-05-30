@@ -16,39 +16,44 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // admin
-        $admin = User::create([
-            'name' => 'Admin',
-            'email' => 'admin@test.com',
-            'password' => bcrypt('password'),
+        $admin = User::updateOrCreate([
+            'email' => 'kotonirina45@gmail.com',
+        ], [
+            'name' => 'Nidot',
+            'password' => bcrypt('Koto2004@nidot'),
             'role' => 'admin',
         ]);
 
         // categories
         $categories = ['Fruits','Légumes','Artisanat','Épices','Boissons'];
         foreach ($categories as $cat) {
-            \App\Models\Category::create(['name' => $cat]);
+            \App\Models\Category::firstOrCreate(['name' => $cat]);
         }
 
         // sellers and products
         for ($i = 1; $i <= 5; $i++) {
-            $user = User::create([
-                'name'     => "Vendeur $i",
-                'email'    => "vendeur$i@test.com",
+            $user = User::updateOrCreate([
+                'email' => "vendeur$i@test.com",
+            ], [
+                'name' => "Vendeur $i",
                 'password' => bcrypt('password'),
-                'role'     => 'seller',
+                'role' => 'seller',
             ]);
-            $seller = \App\Models\Seller::create([
-                'user_id'   => $user->id,
+
+            $seller = \App\Models\Seller::updateOrCreate([
+                'user_id' => $user->id,
+            ], [
                 'shop_name' => "Boutique $i",
                 'latitude'  => -18.9 + ($i * 0.01),
                 'longitude' => 47.5 + ($i * 0.01),
             ]);
 
             for ($j = 1; $j <= 6; $j++) {
-                \App\Models\Product::create([
-                    'seller_id'   => $seller->id,
+                \App\Models\Product::updateOrCreate([
+                    'seller_id' => $seller->id,
+                    'name' => "Produit $i-$j",
+                ], [
                     'category_id' => rand(1, 5),
-                    'name'        => "Produit $i-$j",
                     'price'       => rand(5, 100),
                     'stock'       => rand(10, 100),
                     'latitude'    => -18.9 + ($i * 0.01),

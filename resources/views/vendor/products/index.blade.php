@@ -1,9 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-<h4>Mes Produits</h4>
-<a href="#" class="btn btn-primary mb-3">+ Ajouter un produit</a>
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+        <h4 class="mb-0">Mes Produits</h4>
+        <p class="text-muted mb-0">Gérez les produits disponibles dans la boutique.</p>
+    </div>
+    <a href="{{ route('vendor.products.create') }}" class="btn btn-primary">+ Ajouter un produit</a>
+</div>
 <hr>
+
+@if(session('success'))
+<div class="alert alert-success">{{ session('success') }}</div>
+@endif
 
 @if($products->count() > 0)
 <table class="table table-striped">
@@ -33,7 +42,7 @@
 </table>
 @else
 <div class="alert alert-info">
-    Aucun produit pour le moment. <a href="#" class="alert-link">Créer un produit</a>
+    Aucun produit pour le moment. <a href="{{ route('vendor.products.create') }}" class="alert-link">Créer un produit</a>
 </div>
 @endif
 @endsection

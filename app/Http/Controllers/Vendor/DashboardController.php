@@ -12,11 +12,13 @@ class DashboardController extends Controller
         $totalProducts = Product::count();
         $totalOrders = Order::count();
         $totalRevenue = Order::where('status', 'confirmed')->sum('total');
+        $recentOrders = Order::latest()->take(6)->get();
 
         return view('vendor.dashboard.index', compact(
-            'totalProducts', 
-            'totalOrders', 
-            'totalRevenue'
+            'totalProducts',
+            'totalOrders',
+            'totalRevenue',
+            'recentOrders'
         ));
     }
 }
